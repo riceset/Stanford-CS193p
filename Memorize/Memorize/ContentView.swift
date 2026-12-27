@@ -7,55 +7,76 @@
 
 import SwiftUI
 
-//TODO: Convert into the complex form of the code based on the first week's lecture.
-
 struct ContentView: View {
-    var viewModel: EmojiMemoryGame
-    
-    let emojis = ["🇰🇵", "🇯🇵", "🇺🇸", "🇷🇺", "🇹🇼", "🇰🇷", "🇪🇸", "🇧🇷", "🇫🇷"]
-    
+    @ObservedObject var viewModel: EmojiMemoryGame
+
     var body: some View {
         ScrollView {
-            cards
+            gameBoard
+                .padding()
         }
-        .padding()
     }
-    
-    var cards: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 85))]) {
-            ForEach(emojis.indices, id: \.self) { index in
-                CardView(content: emojis[index])
-                    .aspectRatio(2/3, contentMode: .fit)
+
+    var gameBoard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Memorize")
+                    .font(.largeTitle.bold())
+                Text("\(viewModel.matchedPairs) of \(viewModel.pairCount) pairs matched")
+                    .foregroundStyle(.secondary)
             }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], spacing: 8) {
+                ForEach(viewModel.cards) { card in
+                    Button {
+                        viewModel.choose(card)
+                    } label: {
+                        CardView(card: card)
+                            .aspectRatio(2/3, contentMode: .fit)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(card.isFaceUp ? card.content : "Hidden card")
+                    .accessibilityValue(card.isMatched ? "Matched" : "")
+                    .disabled(card.isMatched)
+                }
+            }
+            .foregroundStyle(.orange)
+            Button("New Game") {
+                viewModel.newGame()
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.orange)
+            .frame(maxWidth: .infinity)
         }
-        .foregroundColor(.orange)
     }
 }
 
 struct CardView: View {
-    let content: String
-    @State private var isFaceUp = false
-    
+    let card: MemoryGame<String>.Card
+
     var body: some View {
+        let base = RoundedRectangle(cornerRadius: 12)
         ZStack {
-            let base = RoundedRectangle(cornerRadius: 12)
-            
-            Group {
+            if card.isFaceUp {
                 base.fill(.white)
                 base.strokeBorder(lineWidth: 2)
-                Text(content).font(.largeTitle)
+                Text(card.content)
+                    .font(.largeTitle)
+                if card.isMatched {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.green)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                        .padding(6)
+                }
+            } else {
+                base.fill()
             }
-            .opacity(isFaceUp ? 1 : 0)
-            
-            base.fill()
-                .opacity(isFaceUp ? 0 : 1)
-        }
-        .onTapGesture {
-            isFaceUp.toggle()
         }
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView(viewModel: EmojiMemoryGame())
+    }
 }
