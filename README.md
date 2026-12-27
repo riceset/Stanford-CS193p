@@ -2,9 +2,9 @@
 
 <p align="center"><b><i>Swift and SwiftUI coursework from Stanford's iOS development course.</i></b></p>
 
-<p align="center"><img src="docs/assets/memorize.png" alt="Memorize game board with matched and revealed cards" width="393"></p>
+<p align="center"><img src="docs/assets/memorize-mockup.png" alt="Memorize game board with matched and revealed cards" width="393"></p>
 
-*Actual SwiftUI game board rendered from the working model in [PR #2](https://github.com/riceset/Stanford-CS193p/pull/2), at phone dimensions. The original coursework on main remains incomplete until the PR is merged.*
+*Actual SwiftUI game board rendered from the working model in [PR #2](https://github.com/riceset/Stanford-CS193p/pull/2), at phone dimensions and presented in an iPhone-style Figma mockup. This is a SwiftUI render, not an iOS Simulator screenshot. The original coursework on main remains incomplete until the PR is merged.*
 
 
 ## Memorize
