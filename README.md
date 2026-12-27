@@ -7,10 +7,10 @@
 [Memorize](Memorize/) is an emoji matching game exploring model-view-viewmodel architecture, generic types, card identity, SwiftUI state management and adaptive layouts.
 
 <p align="center">
-  <img src="docs/assets/memorize.png" alt="Memorize game board with one matched pair and two revealed cards" width="393"/>
+  <img src="docs/assets/memorize-mockup.png" alt="Memorize game board with one matched pair and two revealed cards" width="393"/>
 </p>
 
-*Actual SwiftUI view rendered with ImageRenderer at phone dimensions, using the game's model. This is a macOS render, not an iOS Simulator screenshot.*
+*Actual SwiftUI view rendered with ImageRenderer at phone dimensions, using the game's model, presented in an iPhone-style Figma mockup. This is a macOS render, not an iOS Simulator screenshot.*
 
 ## Run the app
 
