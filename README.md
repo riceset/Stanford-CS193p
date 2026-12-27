@@ -2,44 +2,17 @@
 
 <p align="center"><b><i>Swift and SwiftUI coursework from Stanford's iOS development course.</i></b></p>
 
-<p align="center"><img src="docs/assets/memorize-mockup.png" alt="Memorize game board with matched and revealed cards" width="393"></p>
-
-*Actual SwiftUI game board rendered from the working model in [PR #2](https://github.com/riceset/Stanford-CS193p/pull/2), at phone dimensions and presented in an iPhone-style Figma mockup. This is a SwiftUI render, not an iOS Simulator screenshot. The original coursework on main remains incomplete until the PR is merged.*
-
-
 ## Memorize
 
-[Memorize](Memorize/) is an unfinished emoji-card exercise exploring SwiftUI view composition, state management and a generic game model.
+[Memorize](Memorize/) is an emoji matching game exploring model-view-viewmodel architecture, generic types, card identity, SwiftUI state management and adaptive layouts.
 
-### Card interaction
+<p align="center">
+  <img src="docs/assets/memorize-mockup.png" alt="Memorize game board with one matched pair and two revealed cards" width="393"/>
+</p>
 
-Each card manages its face-up state with `@State` and switches between an orange card back and its emoji content on tap. Excerpt from [ContentView.swift](Memorize/Memorize/ContentView.swift):
+*Actual SwiftUI view rendered with ImageRenderer at phone dimensions, using the game's model, presented in an iPhone-style Figma mockup. This is a macOS render, not an iOS Simulator screenshot.*
 
-```swift
-struct CardView: View {
-    let content: String
-    @State private var isFaceUp = false
-
-    var body: some View {
-        ZStack {
-            let base = RoundedRectangle(cornerRadius: 12)
-            Group {
-                base.fill(.white)
-                base.strokeBorder(lineWidth: 2)
-                Text(content).font(.largeTitle)
-            }
-            .opacity(isFaceUp ? 1 : 0)
-            base.fill()
-                .opacity(isFaceUp ? 0 : 1)
-        }
-        .onTapGesture {
-            isFaceUp.toggle()
-        }
-    }
-}
-```
-
-## Open the source
+## Run the app
 
 ```sh
 git clone https://github.com/riceset/Stanford-CS193p.git
@@ -47,11 +20,41 @@ cd Stanford-CS193p
 open Memorize/Memorize.xcodeproj
 ```
 
-> [!NOTE]
-> The checked-in project is incomplete: the `EmojiMemoryGame` class is commented out, and the app and preview still call `ContentView()` without the required view model. It is preserved as coursework, not a buildable release. See the linked PR above for the corrected source and genuine SwiftUI render.
+Select an iOS simulator in Xcode and run the Memorize scheme (iOS 17.5 or later).
 
-## Corrected model verification
+## Corrections
 
-![Six passing model regression tests](docs/assets/model-tests.png)
+The original project had an uninitialized generic game model, a commented-out view model and app/preview initializers that did not supply the required model.
+
+- [MemoryGame.swift](Memorize/Memorize/MemoryGame.swift): create pairs with stable identities, implement matching and mismatching, prevent repeat selections, and preserve matched pairs when shuffling.
+- [EmojiMemoryGame.swift](Memorize/Memorize/EmojiMemoryGame.swift): expose the model through an observable view model and support choosing cards and starting a new shuffled game.
+- [ContentView.swift](Memorize/Memorize/ContentView.swift): render the model's actual cards instead of independently flipping static emojis.
+- [MemorizeApp.swift](Memorize/Memorize/MemorizeApp.swift): own the view model with `@StateObject` and inject it into the view; the preview also supplies a model.
+
+### Model example
+
+```swift
+var game = MemoryGame(numberOfPairs: 3) { $0 }
+let cards = game.cards
+game.choose(cards[0])
+game.choose(cards[1])
+
+assert(game.matchedPairs == 1)
+assert(game.cards[0].isMatched && game.cards[1].isMatched)
+```
+
+The view observes the model rather than maintaining a separate face-up state on each card.
+
+## Verification
+
+```sh
+sh tests/test-model.sh
+```
+
+![Actual model regression test output](docs/assets/model-tests.png)
+
+*Actual Swift test output rendered as a PNG.*
+
+All six model regression checks passed. All four app source files were type-checked and linked into an ARM64 iOS Simulator executable (iOS 17.5 deployment target, Xcode 27.2 SDK). The game board was rendered from the real SwiftUI view with a controlled model state on macOS. Full Xcode project execution and interactive iOS Simulator behavior were not verified in the restricted environment.
 
 Course: [Developing Applications for iOS using SwiftUI](https://cs193p.sites.stanford.edu/). Please follow the course's academic integrity and attribution rules.
