@@ -2,6 +2,11 @@
 
 <p align="center"><b><i>Swift and SwiftUI coursework from Stanford's iOS development course.</i></b></p>
 
+<p align="center"><img src="docs/assets/memorize.png" alt="Memorize game board with matched and revealed cards" width="393"></p>
+
+*Actual SwiftUI game board rendered from the working model in [PR #2](https://github.com/riceset/Stanford-CS193p/pull/2), at phone dimensions. The original coursework on main remains incomplete until the PR is merged.*
+
+
 ## Memorize
 
 [Memorize](Memorize/) is an unfinished emoji-card exercise exploring SwiftUI view composition, state management and a generic game model.
@@ -43,6 +48,10 @@ open Memorize/Memorize.xcodeproj
 ```
 
 > [!NOTE]
-> The checked-in project is incomplete: the `EmojiMemoryGame` class is commented out, and the app and preview still call `ContentView()` without the required view model. It is preserved as coursework, not a buildable release. No simulated app screenshot is used.
+> The checked-in project is incomplete: the `EmojiMemoryGame` class is commented out, and the app and preview still call `ContentView()` without the required view model. It is preserved as coursework, not a buildable release. See the linked PR above for the corrected source and genuine SwiftUI render.
+
+## Corrected model verification
+
+![Six passing model regression tests](docs/assets/model-tests.png)
 
 Course: [Developing Applications for iOS using SwiftUI](https://cs193p.sites.stanford.edu/). Please follow the course's academic integrity and attribution rules.
